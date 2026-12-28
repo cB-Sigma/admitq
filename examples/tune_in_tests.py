@@ -1,6 +1,6 @@
 """Tuning admission settings in a test, with simulated load.
 
-    pip install "admitq @ git+https://github.com/cb-Sigma/admitq" pytest
+    pip install admitq pytest
     pytest examples/tune_in_tests.py -q        # or: python examples/tune_in_tests.py
 
 ``admitq.testing`` gives you a fake engine and an event loop with virtual time, so "ten

@@ -1,6 +1,6 @@
 """An in-flight limit that tunes itself from the engine's queue depth.
 
-    pip install "admitq @ git+https://github.com/cb-Sigma/admitq" fastapi uvicorn httpx
+    pip install admitq fastapi uvicorn httpx
     UPSTREAM=http://127.0.0.1:8000 uvicorn examples.adaptive_limit:app --port 9000
 
 Two ways to drive :class:`admitq.AdaptiveLimit`:

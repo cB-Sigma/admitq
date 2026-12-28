@@ -5,8 +5,8 @@ prices each request in tokens, bounds how long it may queue, shares capacity fai
 between tenants, and sheds the rest with an honest `Retry-After`.**
 
 [![CI](https://github.com/cb-Sigma/admitq/actions/workflows/ci.yml/badge.svg)](https://github.com/cb-Sigma/admitq/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/cb-Sigma/admitq)](LICENSE)
-[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fcb-Sigma%2Fadmitq%2Fmain%2Fpyproject.toml)](pyproject.toml)
+[![License](https://img.shields.io/github/license/cb-Sigma/admitq)](https://github.com/cb-Sigma/admitq/blob/main/LICENSE)
+[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fcb-Sigma%2Fadmitq%2Fmain%2Fpyproject.toml)](https://github.com/cb-Sigma/admitq/blob/main/pyproject.toml)
 
 ```python
 from fastapi import FastAPI
@@ -29,12 +29,11 @@ That is the whole integration.  Requests to `/v1/chat/completions`, `/v1/complet
 passes through untouched.
 
 ```bash
-pip install git+https://github.com/cb-Sigma/admitq
+pip install admitq
 ```
 
 Python 3.10+.  **No dependencies.**  Works with FastAPI, Starlette, Litestar or any other
 ASGI app, and without ASGI through [`AdmissionController`](#without-asgi).
-Not on PyPI yet.
 
 ---
 
@@ -47,7 +46,7 @@ shaping.  It works, until the day traffic exceeds what the engine can generate:
   ([vllm#18826](https://github.com/vllm-project/vllm/issues/18826)), and so is llama.cpp's
   deferred-task queue.  Where engines do offer a bound it is a global count: recent vLLM
   has opt-in `--max-num-queued-reqs`, SGLang `--max-queued-requests`, TGI and Ollama a
-  maximum number of pending requests ([sources](docs/engines.md)).  None of them knows
+  maximum number of pending requests ([sources](https://github.com/cb-Sigma/admitq/blob/main/docs/engines.md)).  None of them knows
   your tenants, or how long a request has been waiting.
 - Every request gets slow, including the ones from users who did nothing unusual.
 - Clients time out and retry.  The engine keeps generating for clients that have left.
@@ -75,7 +74,7 @@ produce.  "Good" means completed within 10 seconds; clients give up after 30.
 <sub>**SIMULATED** - a fake engine on a virtual clock, seed 0; the request limiter is
 emulated by admitq configured with only `tenant_rpm`.  Reproduce with
 `python benchmarks/simulated_overload.py`; full tables, the spread over seeds and the
-caveats are in [docs/experiments.md](docs/experiments.md).</sub>
+caveats are in [docs/experiments.md](https://github.com/cb-Sigma/admitq/blob/main/docs/experiments.md).</sub>
 
 A request limit generous enough for normal use (200/min) rejects a third of the noisy
 tenant's requests and changes nothing: each one it lets through weighs as much as several
@@ -126,7 +125,7 @@ flowchart LR
    `actual - estimate`.  Over-estimates are refunded; under-estimates become bounded debt.
 
 A response that has started is never shed.  The details, including what is charged when
-a stream is cut short, are in [docs/how-it-works.md](docs/how-it-works.md).
+a stream is cut short, are in [docs/how-it-works.md](https://github.com/cb-Sigma/admitq/blob/main/docs/how-it-works.md).
 
 ### What a refusal looks like
 
@@ -169,23 +168,23 @@ app.add_middleware(
     # priorities: `x-priority: batch` waits longer and yields to interactive traffic
     priorities=[PriorityClass("interactive", 0), PriorityClass("batch", 1, max_queue_s=30)],
     # estimation
-    estimator=TiktokenEstimator("cl100k_base"),  # pip install "admitq[tiktoken] @ git+..."
+    estimator=TiktokenEstimator("cl100k_base"),  # pip install "admitq[tiktoken]"
     # lifecycle and observability
     cancel_on_disconnect=True,
     metrics_path="/admitq/metrics",
 )
 ```
 
-Complete, runnable programs are in [`examples/`](examples):
+Complete, runnable programs are in [`examples/`](https://github.com/cb-Sigma/admitq/tree/main/examples):
 
 | Example | Shows |
 |---|---|
-| [`fastapi_proxy.py`](examples/fastapi_proxy.py) | a streaming proxy in front of vLLM / llama.cpp, with everything switched on |
-| [`litestar_app.py`](examples/litestar_app.py) | Litestar, a shared controller and a `/stats` route |
-| [`programmatic_httpx.py`](examples/programmatic_httpx.py) | no ASGI: a worker calling the engine with httpx |
-| [`redis_budgets.py`](examples/redis_budgets.py) | budgets shared across `uvicorn --workers 4` |
-| [`adaptive_limit.py`](examples/adaptive_limit.py) | a limit that follows vLLM's queue-depth gauge |
-| [`tune_in_tests.py`](examples/tune_in_tests.py) | choosing settings with simulated load in pytest |
+| [`fastapi_proxy.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/fastapi_proxy.py) | a streaming proxy in front of vLLM / llama.cpp, with everything switched on |
+| [`litestar_app.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/litestar_app.py) | Litestar, a shared controller and a `/stats` route |
+| [`programmatic_httpx.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/programmatic_httpx.py) | no ASGI: a worker calling the engine with httpx |
+| [`redis_budgets.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/redis_budgets.py) | budgets shared across `uvicorn --workers 4` |
+| [`adaptive_limit.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/adaptive_limit.py) | a limit that follows vLLM's queue-depth gauge |
+| [`tune_in_tests.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/tune_in_tests.py) | choosing settings with simulated load in pytest |
 
 ### Without ASGI
 
@@ -227,7 +226,7 @@ app.add_middleware(
 
 In simulation, against an engine that fits 8 requests, it settles into the band 7-9 from
 starting points of 1 and 64.  It has **not** been validated on a GPU engine; see
-[the caveats](docs/how-it-works.md#the-adaptive-limit-optional).
+[the caveats](https://github.com/cb-Sigma/admitq/blob/main/docs/how-it-works.md#the-adaptive-limit-optional).
 
 ### Tune it in a unit test
 
@@ -252,12 +251,12 @@ def test_chat_survives_the_nightly_eval():
 ```
 
 `run_virtual` runs asyncio on a virtual clock: five minutes of overload takes a couple of
-seconds and gives the same answer every time.  More in [docs/testing.md](docs/testing.md).
+seconds and gives the same answer every time.  More in [docs/testing.md](https://github.com/cb-Sigma/admitq/blob/main/docs/testing.md).
 
 ## Configuration reference
 
 The options you will actually touch.  Everything, with defaults and advice on choosing
-numbers, is in [docs/configuration.md](docs/configuration.md).
+numbers, is in [docs/configuration.md](https://github.com/cb-Sigma/admitq/blob/main/docs/configuration.md).
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -297,7 +296,7 @@ request refills, checks and debits both buckets atomically, on the Redis server'
 ```python
 from admitq.backends.redis import (
     RedisBackend,
-)  # pip install "admitq[redis] @ git+https://github.com/cb-Sigma/admitq"
+)  # pip install "admitq[redis]"
 
 app.add_middleware(
     InferenceAdmission,
@@ -310,7 +309,7 @@ app.add_middleware(
 
 The in-flight limits and the queue are per process with either backend.  A typical asyncio
 proxy is one process, where this does not matter; with several, give each its share.
-[docs/backends.md](docs/backends.md) has the details and the failure modes.
+[docs/backends.md](https://github.com/cb-Sigma/admitq/blob/main/docs/backends.md) has the details and the failure modes.
 
 ## Metrics
 
@@ -330,7 +329,7 @@ yourself), plus optional `prometheus_client` and OpenTelemetry recorders.
 
 Tenant labels are capped (`max_tenant_labels=100`, the rest become `_other`), so an
 unbounded set of API keys cannot blow up your metrics.  What to graph and alert on:
-[docs/metrics.md](docs/metrics.md).
+[docs/metrics.md](https://github.com/cb-Sigma/admitq/blob/main/docs/metrics.md).
 
 ## When to use a gateway instead
 
@@ -354,7 +353,7 @@ Choose admitq if there is one Python service in front of one engine or a few and
 missing piece is between "request arrived" and "engine is busy".  They also stack: the
 gateway in front for keys and routing, admitq next to each engine as the last,
 token-aware line of defence.  A fuller comparison, including the rate limiters, is in
-[docs/related-work.md](docs/related-work.md).
+[docs/related-work.md](https://github.com/cb-Sigma/admitq/blob/main/docs/related-work.md).
 
 ## Experiments
 
@@ -364,7 +363,7 @@ engine producing about the same number of tokens in both cases (614 vs 623 token
 Without admission control most of those tokens went to clients that had already timed out.
 
 **Real engine, small:** SmolLM2-135M-Instruct (4-bit GGUF) served by `llama-cpp-python`'s
-server on 3 CPU threads, behind [`examples/fastapi_proxy.py`](examples/fastapi_proxy.py),
+server on 3 CPU threads, behind [`examples/fastapi_proxy.py`](https://github.com/cb-Sigma/admitq/blob/main/examples/fastapi_proxy.py),
 with open-loop traffic at about 4x what the engine could generate, for 90 s per arm.
 
 | | completed | shed (fast) | timed out at 30 s | p50 latency | p99 latency | good requests/s |
@@ -378,7 +377,7 @@ The two quiet tenants completed 82 of 88 requests with admitq (13 of 47 and 19 o
 without).  To be plain about what this is: one tiny model on a 4-core VM that was busy
 with other jobs at the time (the model ran at only 20-24 tokens/s), one generation at a
 time, two short runs with small counts.  **GPU engines with continuous batching were not
-tested.**  Method, per-tenant tables and caveats: [docs/experiments.md](docs/experiments.md).
+tested.**  Method, per-tenant tables and caveats: [docs/experiments.md](https://github.com/cb-Sigma/admitq/blob/main/docs/experiments.md).
 
 **Overhead:** about 0.1 ms per request and 7 microseconds per streamed chunk on that same
 busy VM (Python 3.12, in-process, `python benchmarks/overhead.py`).
@@ -405,7 +404,7 @@ busy VM (Python 3.12, in-process, `python benchmarks/overhead.py`).
 - **Disconnect handling depends on your app.**  Capacity is released when your app
   returns.  If it keeps running after the client has gone, use `cancel_on_disconnect`.
 - **Tenant identity is whatever your key function says.**  admitq does not authenticate.
-  See [SECURITY.md](SECURITY.md).
+  See [SECURITY.md](https://github.com/cb-Sigma/admitq/blob/main/SECURITY.md).
 - **Young code.**  It is tested hard (below), but version 0.1 has not yet carried
   production traffic.
 
@@ -443,7 +442,7 @@ backend is tested against a real `redis-server`.
   AIMD congestion control (Chiu and Jain, 1989), and the argument for shedding early and
   bounding queues by time from the overload-control literature.
 
-More, with descriptions and caveats: [docs/related-work.md](docs/related-work.md).
+More, with descriptions and caveats: [docs/related-work.md](https://github.com/cb-Sigma/admitq/blob/main/docs/related-work.md).
 
 admitq is an independent project.  It is not affiliated with, endorsed by or sponsored by
 vLLM, llama.cpp, SGLang, Hugging Face TGI, Ollama, FastAPI, Starlette, Litestar, LiteLLM,
@@ -498,13 +497,12 @@ should take *this* request now.  Routing is a gateway's job.
 - Prefix-cache-aware pricing for engines that report cached tokens.
 - Stripping the extra usage chunk when `inject_stream_usage` is on.
 - Tokenization off the event loop for very large prompts.
-- A PyPI release.
 
 Not planned: provider routing, key management, spend tracking, a UI.  Those are gateways.
 
 ## Contributing
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/cb-Sigma/admitq/blob/main/CONTRIBUTING.md).
 
 ```bash
 pip install -e ".[dev]"
@@ -513,4 +511,4 @@ ruff check . && ruff format --check . && mypy && pytest
 
 ## License
 
-[Apache-2.0](LICENSE).  Copyright 2026 The admitq Authors.
+[Apache-2.0](https://github.com/cb-Sigma/admitq/blob/main/LICENSE).  Copyright 2026 The admitq Authors.

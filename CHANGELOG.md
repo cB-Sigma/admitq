@@ -7,7 +7,7 @@ may contain breaking changes; they will be called out.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-11-13
+## [0.1.0] - 2026-12-28
 
 First release.
 

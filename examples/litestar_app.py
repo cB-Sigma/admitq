@@ -1,6 +1,6 @@
 """admitq in a Litestar application.
 
-    pip install "admitq @ git+https://github.com/cb-Sigma/admitq" litestar uvicorn
+    pip install admitq litestar uvicorn
     uvicorn examples.litestar_app:app --port 9000
 
 The middleware is pure ASGI, so Litestar's ``DefineMiddleware`` is all it takes.  The

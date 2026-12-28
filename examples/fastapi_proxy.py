@@ -4,7 +4,7 @@ Works with anything that speaks the OpenAI HTTP API: vLLM (``vllm serve``), llam
 (``llama-server``), llama-cpp-python (``python -m llama_cpp.server``), SGLang, TGI's
 OpenAI routes, Ollama (``/v1``).
 
-    pip install "admitq @ git+https://github.com/cb-Sigma/admitq" fastapi uvicorn httpx
+    pip install admitq fastapi uvicorn httpx
     UPSTREAM=http://127.0.0.1:8000 uvicorn examples.fastapi_proxy:app --port 9000
 
     curl -N http://127.0.0.1:9000/v1/chat/completions \

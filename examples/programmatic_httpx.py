@@ -3,7 +3,7 @@
 Useful when there is no web framework in the picture - a batch worker pulling jobs from a
 queue, a CLI, an agent loop - but many coroutines still share one model server.
 
-    pip install "admitq @ git+https://github.com/cb-Sigma/admitq" httpx
+    pip install admitq httpx
     UPSTREAM=http://127.0.0.1:8000 python examples/programmatic_httpx.py
 """
 

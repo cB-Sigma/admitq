@@ -1,6 +1,6 @@
 """Tenant budgets shared across workers and replicas with Redis.
 
-    pip install "admitq[redis] @ git+https://github.com/cb-Sigma/admitq" fastapi uvicorn
+    pip install "admitq[redis]" fastapi uvicorn
     REDIS_URL=redis://127.0.0.1:6379/0 uvicorn examples.redis_budgets:app --workers 4
 
 With the default in-memory backend every worker process keeps its own budgets, so four

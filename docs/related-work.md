@@ -75,6 +75,13 @@ shedding for LLM serving.  None was evaluated beyond its README.
 * [anujdutt9/multi-tenant-llm-serving](https://github.com/anujdutt9/multi-tenant-llm-serving)
   - a research gateway in front of vLLM with fair queuing and admission control, with
   extensive experiments on an H100.  A study and a gateway rather than a library.
+* [arman1o1/vllm-guard](https://github.com/arman1o1/vllm-guard) - a gateway in front of
+  vLLM with per-key request limits, a bounded queue, a premium tier that bypasses it, and
+  shedding on vLLM's KV-cache and queue metrics.  It counts requests and does not share
+  capacity between tenants.
+* [vllm-project/router#420](https://github.com/vllm-project/router/issues/420) - "[RFC]
+  Token-cost-aware QoS fairness for request scheduling" (open, October 2026): the same
+  idea proposed for vLLM's router; no implementation was linked as of 2026-12-28.
 * [harshuljain13/AdmitPerf](https://github.com/harshuljain13/AdmitPerf) - benchmarking of
   admission-control policies for LLM inference.
 
